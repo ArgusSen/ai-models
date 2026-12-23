@@ -17,17 +17,20 @@ The models in v1 are unchanged and are distributed under the Apache License 2.0 
 ([github.com/lyuwenyu/RT-DETR](https://github.com/lyuwenyu/RT-DETR)); the ONNX versions are by the author of Blue Onyx.
 All trademarks belong to their owners.
 
-## rf-detr-n-8bit – made by ArgusSen
+## v3: rf-detr-n, rebuilt by ArgusSen
 
-Release **[v2](https://github.com/ArgusSen/ai-models/releases/tag/v2)** has `rf-detr-n-8bit.onnx` + `.yaml`: RF-DETR nano made smaller for small
-machines. It is **modified**: made from `rf-detr-n.onnx` above with [`make-8bit.py`](make-8bit.py), which turns the matrix multiplications into
-8-bit numbers (ONNX Runtime dynamic quantization). Same licence (Apache-2.0).
+Release **[v3](https://github.com/ArgusSen/ai-models/releases/tag/v3)** has the `rf-detr-n.onnx` + `.yaml` that ArgusSen uses from version 1.3.0. It is **modified**: made from
+`rf-detr-n.onnx` in v1 with [`make-model.py`](make-model.py). The weights are the original's (nothing is trained), in 8-bit numbers and in a new graph.
+Same licence (Apache-2.0).
 
-| | rf-detr-n | rf-detr-n-8bit |
+**It only opens in ArgusSen's own AI program** (`argussen-ai`), because it uses two operations made for it (`argussen.VitLayer` and
+`argussen.MatMul8`). For anything else, use the file in v1.
+
+| | v1 | v3 |
 |---|---|---|
-| Size | 120 MB | 34 MB |
-| CPU time per picture (one PC, two threads) | about 0.33 s | about 0.17 s |
-| Memory in ArgusSen's AI program | about 220 MB | about 140 MB |
-| People found in 400 camera pictures, at 50 % certainty* | 186 of 193 | 184 of 193 |
+| Size | 120 MB | 29 MB |
+| CPU time per picture (one PC with AVX-VNNI, two threads) | 0.32 s | 0.11 s |
+| Memory in ArgusSen's AI program | 230 MB | 100 MB |
+| People found in 428 camera pictures, at 50 % certainty* | 217 of 226 | 216 of 226 |
 
 \* Measured against what two larger models agreed on (rf-detr-m and rt-detrv2-m), not against pictures checked by hand.
