@@ -1,10 +1,11 @@
 # ArgusSen AI models
 
 Copies of the AI models that [ArgusSen](https://github.com/ArgusSen/argussen) can use for its built-in AI
-(object detection), so ArgusSen keeps working if an upstream download ever disappears. ArgusSen downloads from the original place first and only uses this mirror as a fallback –
-with the same SHA-256 checksums, so the files are byte for byte the originals.
+(object detection), so ArgusSen keeps working if an upstream download ever disappears. ArgusSen 1.3.0 and newer download their model from here
+(release v3 below). Older versions download from the original place first and only use this mirror (release v1) as a fallback.
+Every download is checked with SHA-256.
 
-The files are in the release **[v1](https://github.com/ArgusSen/ai-models/releases/tag/v1)** (single files are too
+The files in v1 are byte for byte the originals. They are in the release **[v1](https://github.com/ArgusSen/ai-models/releases/tag/v1)** (single files are too
 large for a Git repository). `SHA256SUMS` lists their checksums.
 
 | File | Model | Original (ONNX version) | Licence |
