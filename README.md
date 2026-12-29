@@ -34,3 +34,17 @@ Same licence (Apache-2.0).
 | People found in 428 camera pictures, at 50 % certainty* | 217 of 226 | 216 of 226 |
 
 \* Measured against what two larger models agreed on (rf-detr-m and rt-detrv2-m), not against pictures checked by hand.
+
+## gpu-v1: the AI on an Intel graphics chip
+
+Release **[gpu-v1](https://github.com/ArgusSen/ai-models/releases/tag/gpu-v1)** has what ArgusSen 1.3.0 downloads when *AI on the graphics chip* is switched on.
+Nothing in it is needed otherwise.
+
+| File | For | SHA-256 |
+|---|---|---|
+| `argussen-gpu-gen12.tar.gz` (228 MB) | Intel graphics, 11th generation and newer | `e96378da8a823b69478a45d5d462c3b2d94205b87130195b0460c4c5134d4654` |
+| `argussen-gpu-legacy.tar.gz` (166 MB) | Intel graphics, 5th to 10th generation | `a0b79fa62708f9ea3bbf22ab8c793b6fd084b084e5277afb4f3cb3601365aa32` |
+
+Each contains unchanged libraries from [OpenVINO](https://github.com/openvinotoolkit/openvino) (Apache-2.0), Intel's
+[compute runtime](https://github.com/intel/compute-runtime) and [graphics compiler](https://github.com/intel/intel-graphics-compiler) (MIT and others) and the
+OpenCL loader (BSD-2-Clause), with their licence texts in the folder `licenses`, plus `rf-detr-n` from v1 converted to 16-bit numbers (Apache-2.0).
